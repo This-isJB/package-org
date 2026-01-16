@@ -1,0 +1,149 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : LWC component used to display and edit offer payment plan items from offer record page
+  @namespace         : 
+  @author            : SREERAM.R
+  @group             : Offer Payment Plan Editing
+  @last modified on  : 12-20-2024
+  @last modified by  : SREERAM.R
+-->
+<template>
+  <div class="slds-box">
+    <lightning-button
+      label="Refresh"
+      onclick={refresh}
+      class="slds-float_right"
+    ></lightning-button>
+    <b>
+      <div class="slds-text-heading_medium">Reservation Items</div>
+    </b>
+    <br />
+    <lightning-datatable
+      data={offerItems}
+      key-field="Id"
+      columns={cols}
+    ></lightning-datatable>
+    <br />
+    <b>
+      <div class="slds-text-heading_medium">Add New Reservation Item</div>
+    </b>
+    <lightning-layout horizontal-align={horizontalAlign}>
+      <lightning-layout-item
+        size="3"
+        flexibility="auto"
+        class="slds-align-middle slds-var-p-left_medium"
+      >
+        <lightning-combobox
+          placeholder="Offer Item"
+          options={picklistValues3}
+          value={picklistValues3}
+          onchange={name}
+        ></lightning-combobox>
+      </lightning-layout-item>
+      <lightning-layout-item
+        size="3"
+        flexibility="auto"
+        class="slds-align-middle slds-var-p-left_small"
+      >
+        <lightning-input
+          placeholder="Amount Excluding Tax"
+          type="Integer"
+          value={offeritemamount}
+          onchange={amount}
+        ></lightning-input>
+      </lightning-layout-item>
+      <lightning-layout-item
+        size="3"
+        flexibility="auto"
+        class="slds-align-middle slds-var-p-left_medium slds-var-p-top_medium"
+      >
+        <lightning-button
+          label="Add New Item"
+          variant="brand"
+          onclick={save}
+        ></lightning-button>
+      </lightning-layout-item>
+    </lightning-layout>
+    <br />
+    <b>
+      <div class="slds-text-heading_medium">Reservation Payment Plan Items</div>
+    </b>
+    <br />
+    <lightning-datatable
+      data={offerPaymentPlanItems}
+      key-field="Id"
+      columns={col}
+      draft-values={draftValues}
+      onsave={saveupdate}
+      onrowaction={handleRowAction}
+    ></lightning-datatable>
+    <br />
+    <b>
+      <div class="slds-text-heading_medium">
+        Create Reservation Payment Plan Items
+      </div>
+    </b>
+    <br />
+    <lightning-layout horizontal-align={horizontalAlign}>
+      <lightning-layout-item
+        size="2"
+        flexibility="auto"
+        class="slds-align-middle slds-var-p-left_medium"
+      >
+        <lightning-combobox
+          placeholder="Offer Item"
+          options={picklistValues}
+          value={picklistValues}
+          onchange={Typeonchange}
+        ></lightning-combobox>
+      </lightning-layout-item>
+      <lightning-layout-item
+        size="3"
+        flexibility="auto"
+        class="slds-align-middle slds-var-p-left_medium"
+      >
+        <lightning-combobox
+          placeholder="Payment Plan Item"
+          options={picklistValues2}
+          value={picklistValues2}
+          onchange={namechange}
+        ></lightning-combobox>
+      </lightning-layout-item>
+      <lightning-layout-item
+        size="3"
+        flexibility="auto"
+        class="slds-align-middle slds-var-p-left_small"
+      >
+        <lightning-input
+          placeholder="Amount Excluding Tax"
+          value={amounts}
+          type="integer"
+          onchange={amountchange}
+        ></lightning-input>
+      </lightning-layout-item>
+      <lightning-layout-item
+        size="2"
+        flexibility="auto"
+        class="slds-align-middle slds-var-p-left_small"
+      >
+        <lightning-input
+          placeholder="Due Date"
+          value={duedate}
+          type="date"
+          onchange={duedatechange}
+        ></lightning-input>
+      </lightning-layout-item>
+      <lightning-layout-item
+        size="2"
+        flexibility="auto"
+        class="slds-align-middle slds-var-p-left_medium slds-var-p-top_medium"
+      >
+        <lightning-button
+          label="Add New Item"
+          variant="brand"
+          onclick={saved}
+        ></lightning-button>
+      </lightning-layout-item>
+    </lightning-layout>
+  </div>
+</template>

@@ -1,0 +1,35 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : 
+  @namespace         : 
+  @author            : SREERAM.R
+  @group             : 
+  @last modified on  : 06-27-2024
+  @last modified by  : SREERAM.R
+-->
+<template>
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th class="table-header">Before</th>
+        <th class="table-header">After</th>
+      </tr>
+    </thead>
+    <tbody class="slds-box slds-box slds-size_1-of-1">
+      <tr>
+        <td class="table-cell slds-box slds-size_1-of-2">
+          <template if:true={contentDocuments}>
+            <c-carousel images={beforeImages}></c-carousel>
+          </template>
+        </td>
+        <td class="table-cell slds-box slds-size_1-of-2">
+          <template if:true={contentDocumentsList}>
+            <c-carousel images={afterImages}></c-carousel>
+          </template>
+          <lightning-file-upload accept={acceptedFileFormats}
+            record-id={recordId} onuploadfinished={handleUploadFinished}></lightning-file-upload>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</template>

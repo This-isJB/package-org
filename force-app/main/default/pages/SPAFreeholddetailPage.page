@@ -1,0 +1,124 @@
+<!--
+  @module             : Real_Estate_Module
+  @description        : 
+  @namespace          : 
+  @author             : SREERAM.R
+  @group              : 
+  @last modified on   : 05-19-2024
+  @last modified by   : SREERAM.R
+  @last modification  : 
+-->
+<apex:page renderAs="pdf">
+   <div style="page-break-before: always;">
+
+      <div style="text-align: justify; padding: 100px 0;">
+         <p style="font-size:16px;font-family: Arial">
+            <b>Preamble:</b>
+         </p>
+         <p style="font-size:16px;">Whereas, the Seller owns Plot No. 3114 at District Muwailih Commercial whose area is 278836 square meter located
+            in Sharjah, UAE; and whereas the Seller is going to build a residential building on such Plot, named ​Darb 3​,
+            located in Al Mamsha. The Building consists of ​Basement 1+Basement 2 + Ground Floor + 9 Typical Floors + Roof
+            + Retail​, according to the drawings, plans, and specifications approved by the Municipality of Sharjah, provided
+            that the permits shall be valid as per Annex No. (1) attached hereto; Whereas, the Seller shall divide the Building
+            after completion to residential units and/or retail and/or offices and/or any other uses permitted under the
+            Applicable Laws; </p>
+         <p style="font-size:16px;">Whereas, the Purchaser seeks to purchase a Unit within the Building, under construction; as of the Effective Date,
+            in consideration of the Price to be paid to the Seller, as set forth in Article No. (4) hereof; and whereas the
+            remaining part of the Building shall be constructed to be jointly used by the Owners, as a common area, according
+            to the provisions of the Law No. (4) of 1980 regulating jointly owned property, implemented in Sharjah in accordance
+            with the Royal Decree No. (1) of 1981 regulating joint ownership; Whereas, the Purchaser expressed his/her desire
+            to purchase the Unit after having reviewed the plot’s location, along with the Building’s drawings, plans and
+            specifications, which at the date hereof are approved by the Sharjah government authorities; and whereas the
+            Purchaser has thoroughly reviewed and fully understood the schedules and annexes attached hereto and accepted
+            their content and conditions; and undertook to abide by it. Whereas, it was mutually agreed by the Parties that
+            the sale and purchase of the Unit, subject of this Agreement, shall be conducted according to Law No. (4) of
+            1980 regulating jointly owned property, and Royal Decree No. (1) of 1981 regulating joint ownership and Resolution
+            No. (25) of 2011 regulating the sale of real estate units in Sharjah and the rules of the Master Community Declaration
+            and the Constitution which form a restriction on the Unit’s title; and whereas, the Parties declare to comply
+            with the foregoing, Now, therefore, the Purchaser has agreed and accepted to execute the Agreement with the Seller
+            to purchase the Unit according to the following terms and conditions: </p>
+         <p style="font-size:16px; font-family: Arial">
+            <b>Preamble of Status:</b>
+         </p>
+         <p style="font-size:16px;">Article (1) </p>
+         <p style="font-size:16px;">Building: Multi-storey building comprising a residential complex, named (​Darb 3​), constructed on Plot No. (3114),
+            within Al Mamsha Project in Sharjah. Project: The master community, which includes the building. Master Community:
+            Al Mamsha, located in Muwaileh Commercial Area which is to be divided into plots for residential and commercial
+            properties, and the Common Use Facilities in accordance with the master plan (as attached to the Master Community
+            Declaration), or any amendment thereof, and includes all and any extensions of the Master Community from time
+            to time. Master Developer: Alef Group L.L.C. of PO Box 998, Sharjah, UAE (Commercial License 720955) and its
+            nominees, successors, transferee or assignee. Owner: A natural or juridical person who owns one or more units
+            in the Project, from time to time, in accordance with the laws of Real Estate Registration Directorate in Sharjah.
+            The Seller is the owner and developer of the Project. Common Areas: The property commonly owned by all the Owners,
+            including the Plot and the Building constructed thereon, and all parts constructed for the common usage, such
+            as but not limited to basements, floors, public services, mezzanine, foundation, main walls, entrances, corridors,
+            pipes, elevators and relevant services except for the parts inside the unit and the walls between two adjoining
+            units. No Purchaser shall be entitled to use its share in a way that may cause damage to others. Such common
+            areas shall not be divided and the share of each Owner in such areas shall be equivalent to the percentage of
+            the Unit’s area to the total area of the Project, including the Plot and built- up area. No Purchaser shall be
+            entitled to independently dispose of its share without reference to the Applicable Laws and regulations in the
+            UAE and shall otherwise make such disposition according to the rules and regulations of an Owner's Association
+            at the Project, a copy of which is annexed to this Agreement at Annexure. Common Use Facilities All open areas,
+            services, facilities, roads, pavements, gardens, utility and administrative buildings or areas, installations,
+            improvements, and other common assets of the Master Community that are intended for use by all Owners and that
+            do not form part of the title of any plot or property but are the residuary lands and buildings owned by the
+            Master Developer. Unit: The units in the above-mentioned Building (residential apartments), which includes the
+            Unit as described in detail in Annex No. (1) attached hereto. Constitution: The internal bylaws for the regulation
+            of the rights and duties of the Owners and residents of the Units. Moreover, it determines the powers of the
+            General Assembly’s Board of the Owners Association, as stipulated in Annex No. (2) hereof. Master Community Declaration:
+            means the master community declaration, which will contain the rules governing the management, administration,
+            use, and maintenance of the Master Community, in substantially the form attached herewith as Annex No. (4), as
+            may be amended by the Master Developer from time to time following the approval from the Real Estate Registration
+            Directorate. General Assembly: The representative body consisting of all the Owners of Units in the Building.
+            The Owners shall be considered members in the General Assembly in accordance with Applicable Laws. Bank Account:
+            The bank account allocated for the maintenance and services fees and other revenues from the Owners. Such Bank
+            Account shall be opened and operated to withdraw fees for the Building’s maintenance and services, in accordance
+            with the Bylaws.
+
+            <p style="font-size:16px;">Maintenance and Services Fees: The maintenance and services fees paid by the Owners into the account of the Owners
+               Association (or the Seller’s account allocated for such purpose, if this Association is not yet formed), and
+               previously determined by the Building’s Management according to a written study submitted and approved by
+               the Directorate. Such fees shall include, as applicable, the Master Community Fees assessed on the Owners
+               Association (if any). Participation Quota: In relation to a particular Unit, the percentage determined by
+               the Master Developer following the approval from the Real Estate Registration Directorate by dividing the
+               built up area of such Unit by the total built up areas of all the properties in the Master Community, as provided
+               in the Master Community Declaration. The Participation Quota shall be used to determine the proportion in
+               which an Owner shall contribute towards the Master Community Fee pursuant to the Master Community Declaration.
+               Master Community Fee: The amount payable by the Purchaser or the owners association to the Master Developer
+               (and by any subsequent Owner of the Unit or any part thereof) as a proportional contribution to the costs
+               of the, management, operation, use and maintenance of the Master Community, as calculated in accordance with
+               the Participation Quota following the approval from the Real Estate Registration Directorate. Association
+               Director: The juridical person appointed, under a contract, by the Owners Association, to manage the Building
+               and which exercises its powers according to the Constitution and acts accordingly as the Association Director.
+               For the purposes of this Agreement, the Association Director, its proxies and/or successors may be the Seller.
+               The Seller may perform this role in any of the following cases:
+            </p>
+            <p style="font-size:16px;">A) Before the formation of the Owners Association; or</p>
+
+            <p style="font-size:16px;">B) by appointment of the Owners Association </p>
+
+            Directorate: Real Estate Registration Directorate in Sharjah, responsible for attestation and registration of sales agreements,
+            along with endorsement of the Bylaws. Managing Agent: The Master Developer shall have the power from time to
+            time to appoint in terms of a written contract, a Managing Agent to control, manage, maintain and administer
+            the Master Community and Common Use Facilities or any aspect thereof and exercise such powers and duties as may
+            have been entrusted to the Managing Agent, including the power to collect Master Community Fees. Applicable Law:
+            Means the laws, decrees, resolutions, regulations and/or any other applicable legislation, enacted or to be enacted
+            either in the Emirate of Sharjah or by the Federal Government of the UAE before or after the Effective Date.
+            Price: The price of the Unit as stipulated in Article 4 of this Agreement. Parties: Means collectively the Seller
+            and the Purchaser and “Party” means either one of them. Completion Date: Means ​30-Jun-2026​ as amended by the
+            Seller. Annexes: means the following schedules attached to this Agreement which form part of this Agreement:
+            Annex 1: Drawing containing unit layout, Divisions and Areas. Annex 2: Template of the constitution of the Owner’s
+            Association. Annex 3: Commitment to the main system of the Master Community, the Master Community Declaration
+            and the rules and regulations. And laws and regulations in the Emirate of Sharjah. Annex 4: Master Community
+            Declaration, attaching inter alia the Master Plan. </p>
+      </div>
+   </div>
+   <div style="page-break-before: always;">
+      <p style="font-size:16px;font-family: Arial;">
+         <b>Unit (Subject of the Agreement):</b>
+      </p>
+      <p style="font-size:16px;">Article (2) :</p>
+   </div>
+
+
+</apex:page>

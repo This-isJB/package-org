@@ -1,0 +1,34 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : LWC component used to display ppi and add them to the batch invoice
+  @namespace         : 
+  @author            : SREERAM.R
+  @group             : Batch Invoice
+  @last modified on  : 05-30-2024
+  @last modified by  : SREERAM.R
+-->
+<template>
+  <lightning-card>
+    <div class="slds-var-p-around_small slds-box">
+      <span><strong>Select payment Plan Items</strong></span>
+      <span class="slds-float_right">
+        <lightning-button label="Add" onclick={addPPIS}></lightning-button>
+        <lightning-button label="Refresh" onclick={refresh}></lightning-button>
+      </span>
+      <br />
+      <br />
+      <br />
+      <div style="height: 400px">
+        <lightning-datatable
+          class="slds-max-medium-table_stacked"
+          key-field="Id"
+          data={PaymentPlanItems}
+          columns={col}
+          onrowselection={handleRowSelection}
+          selected-rows={selectedRecordIds}
+        >
+        </lightning-datatable>
+      </div>
+    </div>
+  </lightning-card>
+</template>

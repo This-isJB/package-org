@@ -1,0 +1,53 @@
+<!--
+  @module             : Real_Estate_Module
+  @description        : 
+  @namespace          : 
+  @author             : SREERAM.R
+  @group              : 
+  @last modified on   : 05-19-2024
+  @last modified by   : SREERAM.R
+  @last modification  : 
+-->
+<apex:page renderAs="pdf">
+   <div style="page-break-before: always;font-family: Arial;">
+
+      <div style="text-align: justify; padding: 100px 0;">
+
+         <p style="font-size:16px;">
+
+            I am / we are enclosing herewith an amount of Collected AED as a part of the reservation deposit which is valued at Reservation
+            Fees at United Arab Emirates Dirhams (Dhs.) as a reservation deposit (the “Reservation Deposit”) and understand
+            and agree that this reservation is subject to the below conditions regarding payment methods and the General
+            Terms and Conditions contained in Annexure “B
+         </p>
+
+         <p style="font-size:16px;">Payment Methods:</p>
+
+         Wire transfer, credit card and cheques are the only accepted Payment Methods for the reservation amount.
+
+         <p style="font-size:16px;">1.I/we hereby unconditionally and absolutely guarantee to provide Post Dated Cheques according to the Payment Schedule
+            above.
+         </p>
+         <p style="font-size:16px;">2.I/we understand that I/we have seven days to tender reservation amount via wire transfer.
+         </p>
+         <p style="font-size:16px;">3.If, for any reason, the cheque is not cleared upon presentation by the Seller. I/we understand that the Seller
+            retains the right to undertake any or all of the following actions:
+         </p>
+         <p style="font-size:16px;">i.the termination of this Reservation Agreement, including the absolute right to resell the Unit to any other buyer;
+
+         </p>
+
+         <p style="font-size:16px;">ii.the assessment of AED 300 per day as a returned cheque fee, assessed from the date the bank notifies the Seller
+            of the cheque being returned for insufficient funds;
+         </p>
+
+
+         <p style="font-size:16px;">iii.he barring me/us from further consideration of purchasing any Units within Al Mamsha; or the exercise of any
+            other right afforded by applicable law.
+
+         </p>
+
+      </div>
+   </div>
+
+</apex:page>

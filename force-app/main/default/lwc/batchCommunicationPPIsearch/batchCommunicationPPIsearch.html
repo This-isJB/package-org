@@ -1,0 +1,36 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : LWC component to display payment plan items and unit sale and attach them to batch communication record
+  @namespace         : 
+  @author            : SREERAM.R & NISHA TONY
+  @group             : Batch Communication
+  @last modified on  : 27-06-2024
+  @last modified by  : Nisha Tony
+-->
+<template>
+    <lightning-card>
+        <c-collapsible-section icon-name="utility:chevrondown">
+            <br>
+            <c-ppi-filter isbatchforppi={isbatchforPPI} onsearch={searchfilter}></c-ppi-filter>
+        </c-collapsible-section>
+        <lightning-button class="button slds-var-p-right_small" variant="brand" slot="actions" label="Add"
+            onclick={handleAdditem}>
+        </lightning-button>
+        <template if:true={isbatchforPPI}>
+            <div class="slds-var-p-around_small" style="height: 400px;">
+                <c-custom-data-types key-field="Id" data={data} columns={col} load-more-offset="10"
+                    onrowselection={handleRowSelection} selected-rows={selectedRecordIds} enable-infinite-loading
+                    show-row-number-column onloadmore={handleLoadMore}>
+                </c-custom-data-types>
+            </div>
+        </template>
+        <template if:true={isbatchforUnitsale}>
+            <div class="slds-var-p-around_small" style="height: 400px;">
+                <c-custom-data-types key-field="Id" data={data} columns={cols} load-more-offset="10"
+                    onrowselection={handleRowSelection} selected-rows={selectedRecordIds} enable-infinite-loading
+                    show-row-number-column onloadmore={handleLoadMore}>
+                </c-custom-data-types>
+            </div>
+        </template>
+    </lightning-card>
+</template>

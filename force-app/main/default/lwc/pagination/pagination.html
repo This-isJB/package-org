@@ -1,0 +1,30 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : LWC component used for pagination
+  @namespace         : 
+  @author            : SREERAM.R
+  @group             : Search Page
+  @last modified on  : 05-18-2024
+  @last modified by  : SREERAM.R
+-->
+<template>
+    <lightning-card>
+        <lightning-card slot="title">
+            <span class="slds-text-heading_small">
+                Page [ {currentPage} Of {totalPages } ]
+            </span>
+        </lightning-card>
+        <lightning-card slot="actions">
+            <span class="slds-text-heading_small">
+                <b>Units [ {totalvisiblerecords} Of {totalnumberofrecords}]</b>
+            </span>
+            &nbsp;&nbsp;&nbsp;
+            <lightning-button-group>
+                <lightning-button label="Previous" onclick={previousHandler}>
+                </lightning-button>
+                <lightning-button label="Next" onclick={nextHandler}>
+                </lightning-button>
+            </lightning-button-group>
+        </lightning-card>
+    </lightning-card>
+</template>

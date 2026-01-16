@@ -1,0 +1,27 @@
+<!--
+  @module             : Real_Estate_Module
+  @description        : 
+  @namespace          : 
+  @author             : SREERAM.R
+  @group              : 
+  @last modified on   : 05-19-2024
+  @last modified by   : SREERAM.R
+  @last modification  : 
+-->
+<apex:page renderAs="pdf">
+
+    <div style="text-align: center; padding: 100px 0;">
+        <div style="position: absolute; top: 0; right: 0;">
+            <apex:image id="metadatalogo" value="{!$Resource.MetadataLogoNew}" width="50" height="50" />
+            <p style="font-size: 10px; margin: 0;"> Metadata Realtors </p>
+        </div>
+        <p style="background-color: #000080 ;font-size:16px; margin: 0; color: #FFFFFF;">
+            <b>Preliminary Sales Agreement</b>
+        </p>
+        <p style="position: absolute; top: 0; left: 0;;font-size:16px padding: 20px ;text-align: justify;">Effective Date :
+            <apex:outputText value="{!DAY(TODAY())}-{!MONTH(TODAY())}-{!YEAR(TODAY())}" /> </p>
+        <p style="font-size: 16px; margin-top:40px ; text-align: justify;">For a Building (Under Construction) Real Estate Unit in Building in Al Mamsha, Sharjah This Agreement was made and
+            entered into on 21 Aug 2023 in Sharjah, UAE by and between: </p>
+
+    </div>
+</apex:page>

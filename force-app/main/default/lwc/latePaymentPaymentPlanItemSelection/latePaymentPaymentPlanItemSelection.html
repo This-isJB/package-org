@@ -1,0 +1,28 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : LWC component to add payment plan items to late payment fine generation batch
+  @namespace         : 
+  @author            : SREERAM.R
+  @group             : Late Payment Fee Generation
+  @last modified on  : 05-30-2024
+  @last modified by  : SREERAM.R
+-->
+<template>
+  <lightning-card>
+    <div class="slds-var-p-around_small slds-box">
+      <span><b>Select payment Plan Items</b></span>
+      <span class="slds-float_right">
+        <lightning-button label="Add" onclick={addPPIS}></lightning-button>
+        <lightning-button label="Refresh" onclick={refresh}></lightning-button>
+      </span>
+      <br />
+      <br />
+      <br />
+      <div style="height: 400px">
+        <lightning-datatable key-field="Id" data={PaymentPlanItems} columns={col} onrowselection={handleRowSelection}
+          selected-rows={selectedRecordIds}>
+        </lightning-datatable>
+      </div>
+    </div>
+  </lightning-card>
+</template>

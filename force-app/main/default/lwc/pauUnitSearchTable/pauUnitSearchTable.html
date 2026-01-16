@@ -1,0 +1,31 @@
+<template>
+    <lightning-card>
+        <template if:true={allUnits}>
+            <c-collapsible-section icon-name="utility:chevrondown"> 
+                <br>
+                <c-filter onsearch={searchfilter}></c-filter> 
+            </c-collapsible-section>
+        </template> 
+        <div class="slds-var-p-around_small" style="height: 400px;">
+            <c-custom-data-types 
+                key-field="Id" 
+                data={data} 
+                columns={col}
+                enable-infinite-loading 
+                show-row-number-column 
+                onloadmore={handleLoadMore}
+                onrowselection={handleRowSelection}
+                selected-rows={selectedRecordIds}
+            >
+            </c-custom-data-types>
+        </div>
+        <lightning-button class="button slds-p-right_small" 
+            variant="brand" 
+            slot="actions" 
+            label="Create PAU Units" 
+            onclick={handleInvokeBatchJob}
+        >
+        </lightning-button>
+    
+    </lightning-card>          
+</template>

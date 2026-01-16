@@ -1,0 +1,40 @@
+.horizontal-radio-group {
+  display: flex;
+  flex-direction: row;
+}
+
+.radio-container {
+  margin-right: 5px;
+}
+
+.custom-file-upload {
+  position: relative;
+}
+
+.hidden-input {
+  position: absolute;
+  left: -9999px;
+}
+
+.custom-accordion-container {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.custom-accordion-section {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.custom-accordion-section:last-child {
+  margin-bottom: 0;
+}
+
+.slds-table {
+  margin-bottom: 10px;
+}
+
+.custom-cyan-background {
+  background-color: gainsboro;
+}

@@ -1,0 +1,159 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : LWC component used for updating payment plan items under selected receivable item
+  @namespace         : 
+  @author            : Nisha Tony
+  @group             : Post Sale Transaction Variation Agreement
+  @last modified on  : 05-29-2024
+  @last modified by  : Nisha Tony
+-->
+<template>
+  <div class="slds-box">
+    <lightning-card>
+      <div style="position: relative">
+        <div
+          style="position: absolute; left: 0; top: -30px; padding-left: 10px"
+        >
+          <div>
+            <span
+              class="slds-form-element__label slds-text-title_bold slds-var-p-top_small slds-var-p-bottom_small"
+            >Payment Plan Items
+            </span>
+          </div>
+        </div>
+        <div
+          style="
+            position: absolute;
+            right: 0;
+            top: -30px;
+            text-align: right;
+            padding-right: 10px;
+          "
+        >
+          <p><b>Total Amount</b>: {totalReceivableAmount}</p>
+          <p><b>Pending For Adjustment</b>: {pendingPpiAmount}</p>
+        </div>
+      </div>
+      <div
+        class="slds-var-p-around_small"
+        style="margin-top: 40px; text-align: left; padding-left: 10px"
+      >
+        <div style="height: 300px" onitemregister={handleItemRegister}>
+          <c-datatable-customlookup
+            class="slds-max-medium-table_stacked"
+            onvaluechange={handleValueChange}
+            oncellchange={handleCellChange}
+            data={records}
+            columns={columns}
+            show-row-number-column="false"
+            key-field="Id"
+            draft-values={draftValues}
+            onsave={handleSave}
+            data-record="Id"
+            onedit={handleEdit}
+            hide-checkbox-column="true"
+            onrowaction={handleRowAction}
+            oncancel={handleCancel}
+            style="width: calc(100% - 20px); margin-right: 10px"
+          >
+          </c-datatable-customlookup>
+        </div>
+      </div>
+      <div class="showSpinner" if:true={showSpinner}>
+        <lightning-spinner alternative-text="Loading" variant="brand">
+        </lightning-spinner>
+      </div>
+      <br />
+      <template if:true={pendingAmountIsNotZero}>
+        <b>
+          <div
+            class="slds-text-heading_small"
+            style="display: flex; align-items: center; padding-left: 10px"
+          >
+            Add Payment Plan Items
+          </div>
+        </b>
+        <lightning-layout horizontal-align={horizontalAlign}>
+          <lightning-layout-item
+            size="2"
+            flexibility="auto"
+            class="slds-align-middle slds-var-p-left_x-small"
+          >
+            <lightning-combobox
+              placeholder="Item Name"
+              options={picklistValues}
+              value={ppiId}
+              onchange={Typeonchange}
+            >
+            </lightning-combobox>
+          </lightning-layout-item>
+          <lightning-layout-item
+            size="2"
+            flexibility="auto"
+            class="slds-align-middle slds-var-p-left_medium"
+          >
+            <lightning-combobox
+              placeholder="Payment Plan Item"
+              options={picklistValues2}
+              value={ppiItemName}
+              onchange={namechange}
+            >
+            </lightning-combobox>
+          </lightning-layout-item>
+          <lightning-layout-item
+            size="2"
+            flexibility="auto"
+            class="slds-align-middle slds-var-p-left_small"
+          >
+            <lightning-input
+              placeholder="Amount Excluding Tax"
+              value={ppiItemAmount}
+              type="integer"
+              onchange={amountchange}
+            >
+            </lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item
+            size="2"
+            flexibility="auto"
+            class="slds-align-middle slds-var-p-left_medium"
+          >
+            <lightning-combobox
+              placeholder="Proposed Milestone"
+              options={milespicklistValues}
+              value={milestoneId}
+              onchange={milestonechange}
+            >
+            </lightning-combobox>
+          </lightning-layout-item>
+          <lightning-layout-item
+            size="2"
+            flexibility="auto"
+            class="slds-align-middle slds-var-p-left_small"
+          >
+            <lightning-input
+              placeholder="Due Date"
+              value={ppiduedate}
+              type="date"
+              onchange={duedatechange}
+            >
+            </lightning-input>
+          </lightning-layout-item>
+          <lightning-layout-item
+            size="3"
+            flexibility="auto"
+            class="slds-align-middle slds-var-p-left_medium slds-var-p-top_medium"
+          >
+            <lightning-button
+              label="Add New Item"
+              variant="brand"
+              onclick={saved}
+            >
+            </lightning-button>
+          </lightning-layout-item>
+        </lightning-layout>
+        <br />
+      </template>
+    </lightning-card>
+  </div>
+</template>

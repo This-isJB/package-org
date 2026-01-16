@@ -1,0 +1,233 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : LWC component used to carry out inspection
+  @namespace         : 
+  @author            : SREERAM.R
+  @group             : Unit Handover
+  @last modified on  : 05-30-2024
+  @last modified by  : SREERAM.R
+-->
+<template>
+  <template if:true={inspectionDetailMap}>
+    <template for:each={groupsArray} for:item="group" for:index="index">
+      <lightning-accordion allow-multiple-sections-open active-section-name="" key={group.key}
+        onsectiontoggle={handleSectionToggle} class="slds-accordion__summary">
+        <lightning-accordion-section name={group.key} label={group.key}
+          class="custom-accordion-section slds-var-m-around_small custom-cyan-background">
+          <!-- inspection detail table -->
+          <table class="slds-table">
+            <tbody>
+              <template for:each={group.value.inspectionDetails} for:item="inspectionDetail">
+                <tr key={inspectionDetail.Id} data-question-id={inspectionDetail.Id} data-group-id={group.value.groupId}
+                  class="slds-box">
+                  <td>
+                    <div style="font-size: 15px">
+                      {inspectionDetail.Item_Name_Formula__c}
+                    </div>
+                    <div class="slds-text-align_center">
+                      <dl class="slds-dl_horizontal slds-text-align_center">
+                        <template for:each={inspectionDetail.multiOptions} for:item="opt">
+                          <label key={opt.value} class="slds-var-m-around_small">
+                            <dt class="slds-dl_horizontal__label">
+                              <lightning-button-icon-stateful icon-name={opt.iconName} size="medium" variant="bare"
+                                selected={opt.state} alternative-text={opt.value} data-question-id={inspectionDetail.Id}
+                                title={opt.value} onclick={handleRatingClick}></lightning-button-icon-stateful>
+                            </dt>
+                            <dd class="slds-dl_horizontal__detail">
+                              {opt.value}
+                            </dd>
+                          </label>
+                        </template>
+                      </dl>
+                    </div>
+                  </td>
+                  <!-- upload image -->
+                  <td>
+                    <div class="custom-file-upload slds-float_right slds-var-m-bottom_large">
+                      <lightning-file-upload label="" name="fileUploader" accept={acceptedFileFormats}
+                        record-id={inspectionDetail.Id} onuploadfinished={handleUploadFinished}>
+                      </lightning-file-upload>
+                    </div>
+                    <!-- *********************************************************** -->
+                  </td>
+                  <td>
+                    <lightning-button-icon icon-name="utility:note" size="large" variant="bare" alternative-text="Note"
+                      data-question-id={inspectionDetail.Id} onclick={handleNoteClick}></lightning-button-icon>
+                  </td>
+                  <td>
+                    <lightning-button-icon icon-name="utility:warning" size="large" variant="bare"
+                      alternative-text="Problem" onclick={handleProblemClick}
+                      data-question-id={inspectionDetail.Id}></lightning-button-icon>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+          <!-- *********************************************************** -->
+          <!-- add question , group -->
+          <div class="slds-align_absolute-center">
+            <lightning-button variant="brand" class="slds-var-m-right_small" onclick={handleShowAddQuestionModal}
+              data-group-id={group.value.groupId} label="Add Question" title="Add Question"></lightning-button>
+            <lightning-button variant="brand" onclick={handleShowAddGroupModal} data-group-id={group.value.groupId}
+              label="Add Group" title="Add Group"></lightning-button>
+          </div>
+          <!-- *********************************************************** -->
+        </lightning-accordion-section>
+      </lightning-accordion>
+    </template>
+  </template>
+  <!-- Problem modal -->
+  <div class={problemModalClass}>
+    <section class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container">
+        <header class="slds-modal__header">
+          <h2 class="slds-text-heading_medium">Report Problem</h2>
+        </header>
+        <div class="slds-modal__content slds-var-p-around_small">
+          <div>
+            <template for:each={problemsRecord} for:item="problem">
+              <div key={problem.Id} class="slds-form-element">
+                <label class="slds-checkbox_toggle slds-var-m-around_small" for={problem.Id}>
+                  <input class="slds-var-m-around_small" type="checkbox" name={problem.Id} id={problem.Id}
+                    onchange={handleToggleChange} data-problem-id={problem.Id} checked={problem.Selected__c} />
+                  <span class="slds-checkbox_faux_container slds-var-m-around_small" aria-live="assertive">
+                    <span class="slds-checkbox_faux slds-var-m-around_small"></span>
+                    <span class="slds-form-element__label slds-var-m-around_small">{problem.Name}</span>
+                  </span>
+                </label>
+              </div>
+            </template>
+          </div>
+          <lightning-button class="slds-align_absolute-center slds-var-m-around_small" type="submit" variant="brand"
+            label="Submit" onclick={handleSubmitProblem}></lightning-button>
+        </div>
+        <footer class="slds-modal__footer">
+          <button class="slds-button slds-button_neutral" onclick={closeProblemModal}>
+            Close
+          </button>
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </div>
+  <!-- ************************************************************************************************************************************** -->
+  <!-- note pop-up form -->
+  <div class={modalClass}>
+    <section class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container">
+        <header class="slds-modal__header">
+          <h2 class="slds-text-heading_medium">Note</h2>
+        </header>
+        <div class="slds-modal__content">
+          <lightning-record-edit-form record-id={inspectionDetailId} object-api-name={inspectionDetailObjectApiName}
+            onsuccess={handleSuccess}>
+            <lightning-messages></lightning-messages>
+            <lightning-input-field field-name={note}></lightning-input-field>
+            <lightning-button class="slds-align_absolute-center slds-var-m-around_small" type="submit" variant="brand"
+              label="Save"></lightning-button>
+          </lightning-record-edit-form>
+        </div>
+        <footer class="slds-modal__footer">
+          <button class="slds-button slds-button_neutral" onclick={closeModal}>
+            Close
+          </button>
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </div>
+  <!-- *********************************************************** -->
+  <!-- Add question modal -->
+  <div class={addQuestionModalClass}>
+    <section class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container">
+        <header class="slds-modal__header">
+          <h2 class="slds-text-heading_medium">Add Question</h2>
+        </header>
+        <div class="slds-modal__content">
+          <lightning-record-edit-form object-api-name={inspectionDetailObjectApiName} onsuccess={handleQuestionSuccess}>
+            <lightning-messages></lightning-messages>
+            <lightning-input-field field-name="Item__c"></lightning-input-field>
+            <lightning-input-field field-name="Priority__c"></lightning-input-field>
+            <lightning-input-field field-name="Multi_Option__c"
+              value="Good;Dirty;Repair;Replace"></lightning-input-field>
+            <lightning-input-field field-name="Group__c" value={groupId}></lightning-input-field>
+            <lightning-input-field field-name="Inspection__c" value={recordId}></lightning-input-field>
+            <lightning-input-field field-name="Single_Line_of_Text__c"></lightning-input-field>
+            <lightning-button class="slds-align_absolute-center slds-var-m-around_small" type="submit" variant="brand"
+              label="Add"></lightning-button>
+          </lightning-record-edit-form>
+        </div>
+        <footer class="slds-modal__footer">
+          <button class="slds-button slds-button_neutral" onclick={closeAddQuestionModal}>
+            Close
+          </button>
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </div>
+  <!-- *********************************************************** -->
+  <!-- Add group modal -->
+  <div class={addGroupModalClass}>
+    <section class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container">
+        <header class="slds-modal__header">
+          <h2 class="slds-text-heading_medium">Add Group</h2>
+        </header>
+        <div class="slds-modal__content">
+          <lightning-record-edit-form object-api-name={groupObjectApiName} onsuccess={handleGroupSuccess}>
+            <lightning-messages></lightning-messages>
+            <lightning-input-field field-name="Name"></lightning-input-field>
+            <lightning-input-field field-name="Language__c"></lightning-input-field>
+            <lightning-input-field field-name="Display_Order__c"></lightning-input-field>
+            <lightning-button class="slds-align_absolute-center slds-var-m-around_small" type="submit" variant="brand"
+              label="Add"></lightning-button>
+          </lightning-record-edit-form>
+        </div>
+        <footer class="slds-modal__footer">
+          <button class="slds-button slds-button_neutral" onclick={closeAddGroupModal}>
+            Close
+          </button>
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </div>
+  <!-- *********************************************************** -->
+  <!-- Problem modal -->
+  <div class={relatedproblemModalClass}>
+    <section class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container">
+        <header class="slds-modal__header">
+          <h2 class="slds-text-heading_medium">Report Problem</h2>
+        </header>
+        <div class="slds-modal__content">
+          <div>
+            <template for:each={problemRecordCopy} for:item="problem">
+              <div key={problem.Id} class="slds-form-element">
+                <label class="slds-checkbox_toggle" for={problem.Id}>
+                  <input type="checkbox" name={problem.Id} id={problem.Id} onchange={handleToggle}
+                    checked={problem.isChecked} />
+                  <span class="slds-checkbox_faux_container" aria-live="assertive">
+                    <span class="slds-checkbox_faux"></span>
+                    <span class="slds-form-element__label">{problem.Name}</span>
+                  </span>
+                </label>
+              </div>
+            </template>
+          </div>
+          <lightning-button class="slds-align_absolute-center slds-var-m-around_small" type="submit" variant="brand"
+            label="Submit" onclick={handleSubmitProb}></lightning-button>
+        </div>
+        <footer class="slds-modal__footer">
+          <button class="slds-button slds-button_neutral" onclick={closeRelatedProblemModal}>
+            Close
+          </button>
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </div>
+  <!-- *********************************************************** -->
+</template>

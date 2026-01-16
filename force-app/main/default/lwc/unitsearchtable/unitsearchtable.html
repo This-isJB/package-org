@@ -1,0 +1,211 @@
+<!--
+  @module             : Real_Estate_Module
+  @description        : LWC component used to search for available units and select them and shortlist , create sales proposal and offers
+  @namespace          : 
+  @author             : SREERAM.R
+  @group              : Search Page
+  @last modified on   : 01-13-2025
+  @last modified by   : SREERAM.R
+-->
+<template>
+  <lightning-card>
+    <c-collapsible-section icon-name="utility:chevrondown">
+      <br />
+      <c-filter onsearch={searchfilter}></c-filter>
+    </c-collapsible-section>
+    <template if:true={isEnquiry}>
+      <!-- <lightning-button
+        class="button slds-var-p-right_small"
+        variant="brand"
+        label="Create Proposal"
+        slot="actions"
+        onclick={handleClickProposal}
+      >
+      </lightning-button>
+      &nbsp;&nbsp;&nbsp; -->
+      <!-- <lightning-button
+        class="button slds-var-p-right_small"
+        variant="brand"
+        label="Shortlist"
+        slot="actions"
+        onclick={handleClick}
+      >
+      </lightning-button>
+      &nbsp;&nbsp;&nbsp; -->
+      <lightning-button
+        class="button slds-var-p-right_small"
+        variant="brand"
+        label="Reserve"
+        slot="actions"
+        onclick={handlePurchase}
+      >
+      </lightning-button>
+      &nbsp;&nbsp;&nbsp;
+      <!-- <lightning-button
+        class="button slds-var-p-right_small"
+        variant="brand"
+        label="Set Payment Plan Option"
+        slot="actions"
+        onclick={handleSetPurchasePlanOption}
+      >
+      </lightning-button> -->
+      <!-- &nbsp;&nbsp;&nbsp; -->
+      <lightning-button-icon
+        icon-name="utility:close"
+        alternative-text="Close Page"
+        title="Close Page"
+        onclick={closetab}
+        slot="actions"
+      >
+        <label>Close Page</label>
+      </lightning-button-icon>
+    </template>
+
+    <template if:true={isPropertyAttributeUpdate}>
+      <lightning-button
+        class="button slds-var-p-right_small"
+        variant="brand"
+        slot="actions"
+        label="Create PAU Units"
+        onclick={handleInvokeBatchJob}
+      >
+      </lightning-button>
+      <lightning-button-icon
+        icon-name="utility:close"
+        alternative-text="Close Page"
+        title="Close Page"
+        onclick={closetab}
+        slot="actions"
+      >
+        <label>Close Page</label>
+      </lightning-button-icon>
+    </template>
+    <div class="slds-var-p-around_small" style="height: 400px">
+      <c-custom-data-types
+        key-field="Id"
+        data={data}
+        columns={col}
+        load-more-offset="10"
+        onrowselection={handleRowSelection}
+        selected-rows={selectedRecordIds}
+        enable-infinite-loading
+        show-row-number-column
+        onloadmore={handleLoadMore}
+        onrowaction={handleRowAction}
+      >
+      </c-custom-data-types>
+    </div>
+  </lightning-card>
+  <template if:true={isModalOpen}>
+    <section
+      role="dialog"
+      tabindex="-1"
+      aria-labelledby="modal-heading-01"
+      aria-modal="true"
+      aria-describedby="modal-content-id-1"
+      class="slds-modal slds-fade-in-open"
+    >
+      <div class="slds-modal__container">
+        <header class="slds-modal__header">
+          <button
+            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+            title="Close"
+            onclick={closeModal}
+          >
+            <lightning-icon
+              icon-name="utility:close"
+              alternative-text="close"
+              variant="inverse"
+              size="small"
+            >
+            </lightning-icon>
+            <span class="slds-assistive-text">Close</span>
+            <label>Close</label>
+          </button>
+
+          <h2
+            id="modal-heading-01"
+            class="slds-text-heading_medium slds-hyphenate"
+          >
+            Set Payment Plan For Selected Units
+          </h2>
+        </header>
+        <div
+          class="slds-modal__content slds-var-p-around_medium"
+          id="modal-content-id-1"
+        >
+          <lightning-card>
+            <template iterator:it={records}>
+              <div key={it.value.Id}>
+                <lightning-record-form
+                  record-id={it.value.Id}
+                  object-api-name="Units__c"
+                  fields={fields}
+                  record-type-id={it.value.RecordTypeId}
+                  columns="3"
+                  mode="view"
+                >
+                </lightning-record-form>
+              </div>
+            </template>
+          </lightning-card>
+        </div>
+        <footer class="slds-modal__footer">
+          <button
+            class="slds-button slds-button_neutral"
+            onclick={closeModal}
+            title="Cancel"
+          >
+            <label>Cancel</label>
+          </button>
+
+          <button
+            class="slds-button slds-button_brand"
+            onclick={submitDetails}
+            title="OK"
+          >
+            <label>OK</label>
+          </button>
+
+          <button
+            class="slds-button slds-button_brand"
+            onclick={handlePurchase}
+            title="Purchase"
+          >
+            <label>Reserve</label>
+          </button>
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+  <div class={parkingModalClass}>
+    <section class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container">
+        <header class="slds-modal__header">
+          <h2 class="slds-text-heading_medium">Add Parking Units</h2>
+        </header>
+        <div class="slds-modal__content slds-var-p-around_small">
+          <div>
+            <lightning-datatable
+              key-field="Id"
+              data={wiredParkingUnitsRecords}
+              columns={column}
+              onrowselection={handleRowSelectionParkingUnits}
+              selected-rows={selectedParkingRecordCheck}
+            ></lightning-datatable>
+          </div>
+        </div>
+        <footer class="slds-modal__footer">
+          <button
+            class="slds-button slds-button_neutral"
+            onclick={closeParkingModal}
+          >
+            <label>Proceed</label>
+          </button>
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </div>
+</template>

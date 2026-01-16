@@ -1,0 +1,159 @@
+<!--
+  @module             : Real_Estate_Module
+  @description        : 
+  @namespace          : 
+  @author             : SREERAM.R
+  @group              : 
+  @last modified on   : 05-19-2024
+  @last modified by   : SREERAM.R
+  @last modification  : 
+-->
+<apex:page standardController="Offer__c" extensions="OfferDetails" renderAs="pdf">
+
+    <div style="text-align: center; padding: 100px 0;">
+        <div style="position: absolute; top: 0; right: 0;">
+            <apex:image id="metadatalogo" value="{!$Resource.MetadataLogoNew}" width="50" height="50" />
+            <p style="font-size: 10px; margin: 0;font-family: Arial;"> Metadata Realtors </p>
+        </div>
+        <p style="background-color: #000080;font-size:16px; margin: 0; color:#FFFFFF ;font-family: Arial;">
+            <b>Home Reservation Form For Individuals</b>
+        </p>
+        <p style="position: absolute; top: 0; left: 0;;font-size:16px padding: 20px ;text-align: justify;">Effective Date :
+            <apex:outputText value="{!DAY(TODAY())}-{!MONTH(TODAY())}-{!YEAR(TODAY())}" /> </p>
+        <br></br>
+        <p style="font-size: 16px; margin-top:10px; text-align: justify;font-family: Arial;">I/we hereby declare my/our intention to purchase from Metadata Realtors (the “Seller”) a unit in
+            <b>{!projectDetails[0].Name}</b> Project to be developed by the Seller, United Arab Emirates as more fully identified
+            below (the “Unit”) and request that the Unit be reserved for my/our purchase in accordance with the terms set
+            forth in this Reservation Form, inclusive of its Annexures: </p>
+        <p style="font-size: 16px; margin-top:40px ; text-align: right;">............................</p>
+    </div>
+
+    <div style="page-break-before: always;">
+        <p style="font-weight: bold; font-family: Arial; text-align:left; font-size:16px; margin: 0;">
+            <b>Customer Details :</b>
+        </p>
+        <br/>
+        <br/>
+        <br></br>
+        <table border="0" width="100%" cellpadding="0" cellspacing="0">
+            <!-- Table header for Contact details -->
+            <tr style="background-color: #000080; color: #FFFFFF; font-weight: bold; font-family: Arial;">
+                <th>Name</th>
+                <th>Title</th>
+                <th>Mobile</th>
+                <th>Email</th>
+            </tr>
+            <!-- Iterate over Contact and display data -->
+            <apex:repeat value="{!relatedContact}" var="seller">
+                <tr style="font-family: Arial;">
+                    <td>{!seller.Name}</td>
+                    <td>{!seller.Title}</td>
+                    <td>{!seller.MobilePhone}</td>
+                    <td>{!seller.Email}</td>
+                </tr>
+            </apex:repeat>
+        </table>
+        <br/>
+        <br/>
+        <br></br>
+        <br></br>
+        <br></br>
+        <p style="font-weight: bold; font-family: Arial; text-align:left; font-size:16px; margin: 0;">
+            <b>Unit Details :</b>
+        </p>
+        <br></br>
+        <br></br>
+        <table border="0" width="100%" cellpadding="0" cellspacing="0">
+            <!-- Table header for Unit details -->
+            <tr style="background-color: #000080; color: #FFFFFF; font-weight: bold; font-family: Arial;">
+                <th>No.of Bedrooms</th>
+                <th>Floor</th>
+                <th>UOM</th>
+                <th>Unit's Total Area</th>
+
+                <th>Unit No.</th>
+                <th>Type of Unit</th>
+            </tr>
+            <!-- Iterate over unitDetails and display data -->
+            <apex:repeat value="{!unitDetails}" var="Unit">
+                <tr style="font-family: Arial;">
+                    <td>{!Unit.Bedrooms__c}</td>
+                    <td>{!Unit.Floor__c}</td>
+                    <td>{!Unit.UOM__c}</td>
+                    <td>{!Unit.Total_Area__c}</td>
+
+                    <td>{!Unit.Name}</td>
+                    <td>{!Unit.Type__c}</td>
+                </tr>
+            </apex:repeat>
+        </table>
+        <br></br>
+        <br></br>
+        <p style="font-weight: bold; font-family: Arial; text-align:left; font-size:16px; margin: 0;">
+            <b>Purchase Value :</b>
+        </p>
+        <br></br>
+        <br></br>
+        <table width="100%" border="0" cellpadding="0" cellspacing="0">
+            <tr style="background-color: #000080; color: #FFFFFF; font-weight: bold; font-family: Arial;">
+                <th>Unit Price:</th>
+                <td>{!offer.Unit_Price__c} USD</td>
+
+                <th>Discounted Price:</th>
+                <td>{!offer.Discount_Amount__c}</td>
+
+                <th>Total Price:</th>
+                <td>{!offer.Unit_Price_Including_Tax_Offer__c}</td>
+
+
+            </tr>
+        </table>
+        <br></br>
+        <br></br>
+        <p style="font-weight: bold; font-family: Arial; text-align:left; font-size:16px; margin: 0;">
+            <b>Payment Schedule :</b>
+        </p>
+        <br></br>
+        <br></br>
+        <table border="0" width="100%" cellpadding="0" cellspacing="0">
+            <!-- Table header for Unit details -->
+            <tr style="background-color: #000080; color: #FFFFFF; font-weight: bold; font-family: Arial;">
+                <th>Name</th>
+                <th>Amount</th>
+                <th>Percentage</th>
+                <th>Tax Amount</th>
+                <th>Tentative Due Date</th>
+            </tr>
+            <!-- Iterate over unitDetails and display data -->
+            <apex:repeat value="{!offerPPIDetails}" var="PPI">
+                <tr style="font-family: Arial;">
+                    <td>{!PPI.Name__c}</td>
+                    <td>{!PPI.Amount__c}</td>
+                    <td>{!PPI.Percentage_Formula__c}</td>
+                    <td>{!PPI.Tax_Amount__c}</td>
+                    <td>
+                        <apex:outputText value="{0,date,dd-MM-yyyy}">
+                            <apex:param value="{!PPI.Tentative_Due_Date__c}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+            </apex:repeat>
+        </table>
+        <br></br>
+        <br></br>
+        <div style="page-break-before: always; font-family: Arial;">
+
+            <p style="font-weight: bold; background-color: #000080;color:#FFFFFF; font-family: Arial; text-align:left; font-size:18px; margin: 0;">
+                <b>Floor Plan</b>
+            </p>
+            <apex:repeat value="{!unitDetails}" var="unit">
+                <p>
+                    <b>Unit Name:</b> {!unit.Name}</p>
+                <img src="{!unit.Floor_Plan__c}" alt="Floor Plan" style="max-width: 100%; height: auto;" />
+            </apex:repeat>
+            <br></br>
+            <br></br>
+        </div>
+    </div>
+    <apex:include pageName="OfferDocumentLastPage" />
+</apex:page>

@@ -1,0 +1,60 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : LWC component used to render lookup field in Lightning datatable cell
+  @namespace         : 
+  @author            : Nisha Tony
+  @group             : Custom Look up component
+  @last modified on  : 05-29-2024
+  @last modified by  : Nisha Tony
+-->
+<template>
+  <div class="lookupBlock" id="lookup">
+    <div if:true={showLookup} class="lookup-container">
+      <lightning-record-edit-form object-api-name={object}>
+        <lightning-input-field
+          class="slds-popover slds-popover_edit slds-popover__body"
+          field-name={fieldName}
+          value={value}
+          variant={variant}
+          onchange={handleChange}
+        >
+        </lightning-input-field>
+      </lightning-record-edit-form>
+    </div>
+    <div
+      if:false={showLookup}
+      class="slds-table_edit_container slds-is-relative"
+    >
+      <span
+        class="slds-grid slds-grid_align-spread slds-cell-edit slds-align_absolute-center"
+      >
+        <span class="slds-truncate" title={lookupName}>
+          <lightning-formatted-url
+            value={lookupValue}
+            label={lookupName}
+            target={target}
+          >
+          </lightning-formatted-url>
+        </span>
+        <button
+          class="slds-button slds-button_icon slds-cell-edit__button slds-var-m-left_x-small"
+          data-id={context}
+          tabindex="-1"
+          title="Edit"
+          onclick={handleClick}
+        >
+          <label>Edit</label>
+          <span class="slds-assistive-text">Edit</span>
+          <svg
+            class="slds-button__icon slds-button__icon_hint ll slds-button__icon_edit slds-icon slds-icon-text-default slds-icon_xx-small"
+            aria-hidden="true"
+          >
+            <use
+              xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg?cache=9.37.1#edit"
+            ></use>
+          </svg>
+        </button>
+      </span>
+    </div>
+  </div>
+</template>

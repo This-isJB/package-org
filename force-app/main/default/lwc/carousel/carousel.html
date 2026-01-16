@@ -1,0 +1,25 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : 
+  @namespace         : 
+  @author            : SREERAM.R
+  @group             : 
+  @last modified on  : 06-27-2024
+  @last modified by  : SREERAM.R
+-->
+<template>
+  <div class="carousel">
+    <div class="carousel-track-container">
+      <ul class="carousel-track">
+        <template for:each={images} for:item="image">
+          <li class="carousel-slide" key={image.id}>
+            <img src={image.url} alt={image.altText} class="carousel-image" />
+            <span class="image-index">{idx}/{size}</span>
+          </li>
+        </template>
+      </ul>
+    </div>
+    <button class="carousel-button carousel-button-left" onclick={moveToPrevSlide}>&#10094;</button>
+    <button class="carousel-button carousel-button-right" onclick={moveToNextSlide}>&#10095;</button>
+  </div>
+</template>

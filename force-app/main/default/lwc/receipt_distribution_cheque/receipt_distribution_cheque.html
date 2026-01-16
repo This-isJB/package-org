@@ -1,0 +1,68 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : LWC component used for distribution of receipts into payment plan items
+  @namespace         : 
+  @author            : SREERAM.R
+  @group             : Receipt Distribution
+  @last modified on  : 11-14-2024
+  @last modified by  : SREERAM.R
+-->
+<template>
+  <div class="slds-box">
+    <b>
+      <div class="slds-text-heading_medium">Receipt Distribution</div>
+    </b>
+    <br />
+    <template for:each={calculatedAmounts} for:item="record">
+      <lightning-layout horizontal-align={horizontalAlign} key={record.Id}>
+        <lightning-layout-item size="1" flexibility="auto" class="slds-align-middle slds-var-p-left_medium">
+          <lightning-input label="Unit" type="Text" value={record.pfxisvs__Unit_name__c} disabled>
+          </lightning-input>
+        </lightning-layout-item>
+        <lightning-layout-item size="1.5" flexibility="auto" class="slds-align-middle slds-var-p-left_small">
+          <lightning-input label="Item" type="Text" value={record.pfxisvs__Payment_Plan_Item_Name__c} disabled>
+          </lightning-input>
+        </lightning-layout-item>
+        <template if:true={isVisible}>
+          <lightning-layout-item size="1" flexibility="auto" class="slds-align-middle slds-var-p-left_medium"
+            data-id={record.Id}>
+            <lightning-combobox label="Cheque" placeholder="Cheque" options={picklistValues} value={picklistValues}
+              onchange={cheque} required={isComboboxRequired}>
+            </lightning-combobox>
+          </lightning-layout-item>
+        </template>
+        <lightning-layout-item size="1" flexibility="auto" class="slds-align-middle slds-var-p-left_medium">
+          <lightning-input label="Amount" type="Integer" value={record.pfxisvs__Amount__c} disabled>
+          </lightning-input>
+        </lightning-layout-item>
+        <lightning-layout-item size="1" flexibility="auto" class="slds-align-middle slds-var-p-left_small">
+          <lightning-input label="Due Date" type="Date" value={record.pfxisvs__Actual_Due_Date__c} disabled>
+          </lightning-input>
+        </lightning-layout-item>
+        <lightning-layout-item size="1.5" flexibility="auto" class="slds-align-middle slds-var-p-left_medium">
+          <lightning-input label="Collected Amt." type="Integer" value={record.pfxisvs__Received_Amount__c} disabled>
+          </lightning-input>
+        </lightning-layout-item>
+        <lightning-layout-item size="1" flexibility="auto" class="slds-align-middle slds-var-p-left_medium">
+          <lightning-input label="Pending Amt." type="Integer" value={record.pfxisvs__Pending_Amount__c} disabled>
+          </lightning-input>
+        </lightning-layout-item>
+        <lightning-layout-item size="1" flexibility="auto" class="slds-align-middle slds-var-p-left_medium"
+          data-id={record.Id}>
+          <lightning-input label="Amt Received" type="Integer" value={record.receivedAmount}
+            onchange={amountreceivedchange2}>
+          </lightning-input>
+        </lightning-layout-item>
+        <lightning-layout-item size="1" flexibility="auto" class="slds-align-middle slds-var-p-left_small">
+          <lightning-input label="Status" type="Text" value={record.pfxisvs__Status__c} disabled>
+          </lightning-input>
+        </lightning-layout-item>
+        <lightning-layout-item size="1" class="slds-align-middle slds-var-p-left_medium slds-var-p-top_medium">
+          <lightning-button label="Add" variant="brand" onclick={handleAddClick} data-record-id={record.Id}
+            disabled={isAddButtonDisabled}>
+          </lightning-button>
+        </lightning-layout-item>
+      </lightning-layout>
+    </template>
+  </div>
+</template>

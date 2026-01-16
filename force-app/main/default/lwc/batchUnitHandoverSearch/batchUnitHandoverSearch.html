@@ -1,0 +1,28 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : LWC component used to display units and add them to the batch handover
+  @namespace         : 
+  @author            : SREERAM.R
+  @group             : Batch Handover
+  @last modified on  : 05-18-2024
+  @last modified by  : SREERAM.R
+-->
+<template>
+    <lightning-card>
+        <div class="slds-var-p-around_small slds-box">
+            <span><strong>Select units</strong></span>
+            <span class="slds-float_right">
+                <lightning-button label="Add" onclick={addUnits}></lightning-button>
+                <lightning-button label="Refresh" onclick={refresh}></lightning-button>
+            </span>
+            <br>
+            <br>
+            <br>
+            <div style="height: 400px;">
+                <lightning-datatable class="slds-max-medium-table_stacked" key-field="Id" data={units} columns={col}
+                    onrowselection={handleRowSelection} selected-rows={selectedRecordIds}>
+                </lightning-datatable>
+            </div>
+        </div>
+    </lightning-card>
+</template>

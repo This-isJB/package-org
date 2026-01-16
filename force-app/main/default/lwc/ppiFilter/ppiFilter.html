@@ -1,0 +1,113 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : LWC component used to filter wired payment plan items
+  @namespace         : 
+  @author            : Nisha Tony
+  @group             : Search Page
+  @last modified on  : 27-06-2024
+  @last modified by  : Nisha Tony
+-->
+<template>
+    <lightning-layout horizontal-align={horizontalAlign}>
+        <lightning-layout-item size="3" flexibility="auto" class="slds-align-middle slds-var-p-left_small">
+            <lightning-combobox 
+                label="Project" 
+                options={picklistValues4} 
+                value={project}
+                onchange={projectOnchange}>
+            </lightning-combobox>
+        </lightning-layout-item>
+        <lightning-layout-item size="3" flexibility="auto" class="slds-align-middle slds-var-p-left_small">
+            <lightning-input 
+                label="Unit" 
+                value={unit} 
+                onchange={unitOnchange}>
+        </lightning-input>
+        </lightning-layout-item>
+        <!-- <lightning-layout-item size="3" flexibility="auto" class="slds-align-middle slds-var-p-left_small">
+            <lightning-combobox label="Unit" options={picklistValues1} value={picklistValues1} onchange={unitOnchange}>
+            </lightning-combobox>
+        </lightning-layout-item> -->
+        <lightning-layout-item size="3" flexibility="auto" class="slds-align-middle slds-var-p-left_small">
+            <lightning-combobox 
+                label="Customer Contact" 
+                options={picklistValues2} 
+                value={contact}
+                onchange={contactOnchange}>
+            </lightning-combobox>
+        </lightning-layout-item>
+        <lightning-layout-item size="3" flexibility="auto" class="slds-align-middle slds-var-p-left_small">
+            <lightning-combobox 
+                label="Customer Account" 
+                options={picklistValues3} 
+                value={account}
+                onchange={accountOnchange}>
+            </lightning-combobox>
+        </lightning-layout-item>
+    </lightning-layout>
+    <lightning-layout horizontal-align={horizontalAlign}>
+
+    <template if:true={isbatchforppi}>
+        <lightning-layout-item size="3" flexibility="auto" class="slds-align-middle slds-var-p-left_small">
+            <lightning-combobox 
+                label="Milestone" 
+                options={picklistValues5} 
+                value={milestone}
+                onchange={milestoneOnchange}>
+            </lightning-combobox>
+        </lightning-layout-item>
+    
+
+        <lightning-layout-item size="3" flexibility="auto" class="slds-align-middle slds-var-p-left_small">
+            <lightning-input 
+                placeholder="Due From" 
+                type="Date" 
+                onchange={Dateonchange} 
+                value={dueFrom}>
+            </lightning-input>
+        </lightning-layout-item>
+        <lightning-layout-item size="3" flexibility="auto" class="slds-align-middle slds-var-p-left_small">
+            <lightning-input 
+                placeholder="Due To" 
+                type="Date" 
+                onchange={DuetoDateonchange} 
+                value={dueTo}>
+            </lightning-input>
+        </lightning-layout-item>
+    </template>
+    <template if:false={isbatchforppi}>
+        <lightning-layout-item size="3" flexibility="auto" class="slds-align-middle slds-var-p-left_small">
+            <lightning-input 
+                placeholder="Expected Handover Date From" 
+                type="Date" 
+                onchange={Dateonchange} 
+                value={dueFrom}>
+            </lightning-input>
+        </lightning-layout-item>
+        <lightning-layout-item size="3" flexibility="auto" class="slds-align-middle slds-var-p-left_small">
+            <lightning-input 
+                placeholder="Expected Handover Date To" 
+                type="Date" 
+                onchange={DuetoDateonchange} 
+                value={dueTo}>
+            </lightning-input>
+        </lightning-layout-item> 
+    </template>
+        <lightning-layout-item size="1" flexibility="auto"
+            class="slds-align-middle slds-var-p-left_medium slds-var-p-top_medium">
+            <lightning-button 
+                label="Search" 
+                onclick={search} 
+                variant="brand">
+            </lightning-button>
+        </lightning-layout-item>
+        <lightning-layout-item size="1" flexibility="auto"
+            class="slds-align-middle slds-var-p-left_medium slds-var-p-top_medium">
+            <lightning-button 
+                label="Clear" 
+                onclick={clear} 
+                variant="brand">
+            </lightning-button>
+        </lightning-layout-item>
+    </lightning-layout>
+</template>

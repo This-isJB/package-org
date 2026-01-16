@@ -1,0 +1,25 @@
+<!--
+  @module             : Real_Estate_Module
+  @description        : 
+  @namespace          : 
+  @author             : SREERAM.R
+  @group              : 
+  @last modified on   : 05-19-2024
+  @last modified by   : SREERAM.R
+  @last modification  : 
+-->
+<apex:page renderAs="pdf">
+
+    <div style="background-color: #121142;color: #dbd218; padding:50px; text-align: center;">
+        <apex:image id="metadatalogo" value="{!$Resource.MetadataLogoNew}" width="100" height="100" />
+        <p style="font-size: 16px; color: #47ded1;"> Metadata Realtors </p>
+        <p style="font-size: 40px; margin-top: 50px; color: #47ded1;">Sales Offer</p>
+        <p style="font-size: 16px;">--For Considerations--</p>
+
+        <p style="font-size: 16px;margin-bottom: 400px;">Created Date:
+            <apex:outputText value="{!DAY(TODAY())}-{!MONTH(TODAY())}-{!YEAR(TODAY())}" />
+        </p>
+
+
+    </div>
+</apex:page>

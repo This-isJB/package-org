@@ -1,0 +1,112 @@
+<!--
+  @module            : Real_Estate_Module
+  @description       : LWC component used to create cheques displayed in receipt record page and attach image against the cheques created
+  @namespace         : 
+  @author            : SREERAM.R
+  @group             : Cheque Creation
+  @last modified on  : 06-25-2024
+  @last modified by  : SREERAM.R
+-->
+<template>
+  <div class="slds-box slds-var-m-bottom_medium">
+    <strong>
+      <div class="slds-text-heading_medium">Cheque Details</div>
+    </strong>
+    <br />
+    <br />
+    <div class="slds-text-heading_small">Add New Cheque</div>
+    <lightning-layout horizontal-align={horizontalAlign}>
+      <lightning-layout-item
+        size="3"
+        flexibility="auto"
+        class="slds-align-middle"
+      >
+        <lightning-input
+          placeholder="Cheque Number"
+          type="integer"
+          value={chqnum}
+          onchange={setchequeNumber}
+        >
+        </lightning-input>
+      </lightning-layout-item>
+
+      <lightning-layout-item
+        size="2"
+        flexibility="auto"
+        class="slds-align-middle slds-var-p-left_small"
+      >
+        <lightning-input
+          placeholder="Cheque Date"
+          type="date"
+          value={chqdat}
+          onchange={setchequeDate}
+        >
+        </lightning-input>
+      </lightning-layout-item>
+
+      <lightning-layout-item
+        size="2"
+        flexibility="auto"
+        class="slds-align-middle slds-var-p-left_small"
+      >
+        <lightning-combobox
+          label="Bank"
+          options={picklistValues2}
+          value={selectedBankId}
+          onchange={setbank}
+        >
+        </lightning-combobox>
+      </lightning-layout-item>
+
+      <template if:true={relatedCheque}>
+        <lightning-layout-item
+          size="1"
+          flexibility="auto"
+          class="slds-align-middle slds-var-p-left_small"
+        >
+          <lightning-input
+            placeholder="Amount"
+            type="integer"
+            value={amt}
+            onchange={setamount}
+          >
+          </lightning-input>
+        </lightning-layout-item>
+      </template>
+
+      <lightning-layout-item
+        size="1"
+        flexibility="auto"
+        class="slds-align-middle slds-var-p-left_small"
+      >
+        <lightning-combobox
+          placeholder="Status"
+          options={picklistValues1}
+          value={statusData}
+          onchange={setstatus}
+        >
+        </lightning-combobox>
+      </lightning-layout-item>
+
+      <lightning-layout-item
+        size="1"
+        flexibility="auto"
+        class="slds-align-middle slds-var-p-left_medium slds-var-p-top_medium"
+      >
+        <lightning-button label="Add" variant="brand" onclick={save}>
+        </lightning-button>
+      </lightning-layout-item>
+    </lightning-layout>
+  </div>
+  <div class="slds-box" style="width: 854px;height: 500px">
+    <strong class="slds-text-heading_medium">Cheques</strong>
+    <br />
+    <c-file-upload-data-table
+      key-field="Id"
+      columns={col}
+      data={cheques}
+      hide-checkbox-column
+    >
+    </c-file-upload-data-table>
+  </div>
+</template>
